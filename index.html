@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <title>Omega Docx - Fix Edition</title>
+    <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+    <style>
+        :root { --primary: #2563eb; --dark: #0f172a; }
+        body { font-family: Arial, sans-serif; background: #f8fafc; padding: 20px; }
+        .container { max-width: 900px; margin: auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); text-align: center; }
+        
+        /* Upload Box Styling */
+        .upload-area { 
+            border: 3px dashed #cbd5e1; 
+            padding: 40px; 
+            border-radius: 12px; 
+            cursor: pointer; 
+            background: #ffffff; 
+            margin: 20px 0;
+            display: block; /* Ensure it's visible */
+        }
+        .upload-area:hover { border-color: var(--primary); background: #f0f9ff; }
+        
+        #output-preview { 
+            width: 100%; height: 400px; border: 1px solid #e2e8f0; 
+            border-radius: 8px; margin-top: 20px; overflow-y: auto; background: #fff;
+        }
+        .controls { display: flex; gap: 10px; margin-top: 20px; }
+        button { flex: 1; padding: 15px; border-radius: 8px; border: none; cursor: pointer; font-weight: bold; }
+        #process-btn { background: var(--dark); color: white; }
+        #download-btn { background: #10b981; color: white; display: none; }
+        #log { margin-top: 15px; font-size: 12px; background: #000; color: #10b981; padding: 10px; border-radius: 5px; text-align: left; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>⚡ OMEGA DOCX AGENT</h2>
+    
+    <div class="api-section" style="text-align: left; margin-bottom: 20px;">
+        <label>Groq API Key:</label>
+        <input type="text" id="api-key" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;" placeholder="gsk_...">
+    </div>
+
+    <input type="file" id="file-input" accept="application/pdf" style="display: none;">
+    
+    <div class="upload-area" id="drop-zone">
+        <strong id="file-status">এখানে ক্লিক করে PDF ফাইল আপলোড করুন</strong>
+        <p style="font-size: 12px; color: #64748b;">(অথবা ফাইলটি এখানে টেনে আনুন)</p>
+    </div>
+
+    <div id="log">সিস্টেম প্রস্তুত...</div>
+
+    <div id="output-preview"></div>
+
+    <div class="controls">
+        <button id="process-btn">কনভার্ট শুরু করুন 🚀</button>
+        <button id="download-btn">ডাউনলোড DOCX 📄</button>
+    </div>
+</div>
+
+<script>
+    const fileInput = document.getElementById('file-input');
+    const dropZone = document.getElementById('drop-zone');
+    const fileStatus = document.getElementById('file-status');
+    const processBtn = document.getElementById('process-btn');
+    const logArea = document.getElementById('log');
+
+    // PDF.js Worker Configuration Fix
+    const pdfjsLib = window['pdfjs-dist/build/pdf'];
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+
+    // Click to Open File Window
+    dropZone.addEventListener('click', () => {
+        fileInput.click();
+    });
+
+    // File Selection Change
+    fileInput.addEventListener('change', (e) => {
+        if (e.target.files.length > 0) {
+            fileStatus.innerText = "ফাইল লোড হয়েছে: " + e.target.files[0].name;
+            addLog("ফাইল রেডি। এখন কনভার্ট বাটনে ক্লিক করুন।");
+        }
+    });
+
+    // Drag and Drop Logic
+    dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.style.borderColor = "#2563eb";
+    });
+
+    dropZone.addEventListener('dragleave', () => {
+        dropZone.style.borderColor = "#cbd5e1";
+    });
+
+    dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.style.borderColor = "#cbd5e1";
+        if (e.dataTransfer.files.length > 0) {
+            fileInput.files = e.dataTransfer.files;
+            fileStatus.innerText = "ফাইল লোড হয়েছে: " + e.dataTransfer.files[0].name;
+            addLog("ফাইল ড্রপ করা হয়েছে।");
+        }
+    });
+
+    function addLog(msg) {
+        const div = document.createElement('div');
+        div.innerText = `> ${msg}`;
+        logArea.prepend(div);
+    }
+
+    // আগের প্রসেসিং লজিকগুলো এখানে থাকবে...
+    processBtn.onclick = async () => {
+        if (!fileInput.files[0]) return alert("আগে একটি PDF ফাইল আপলোড করুন!");
+        addLog("প্রসেসিং শুরু হচ্ছে...");
+        // (বাকি লজিক আপনার আগের কোড থেকে একইভাবে কাজ করবে)
+    };
+</script>
+
+</body>
+</html>
